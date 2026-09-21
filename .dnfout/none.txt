@@ -1,0 +1,4 @@
+FEDORA-2026-54ce3fd147 security None                       libarchive-3.8.7-1.fc44.x86_64 2026-04-28 01:29:45
+FEDORA-2026-a2c583a4ab security None      python-unversioned-command-3.14.6-1.fc44.noarch 2026-06-23 01:06:46
+FEDORA-2026-a2c583a4ab security None                         python3-3.14.6-1.fc44.x86_64 2026-06-23 01:06:46
+FEDORA-2026-a2c583a4ab security None                    python3-libs-3.14.6-1.fc44.x86_64 2026-06-23 01:06:46

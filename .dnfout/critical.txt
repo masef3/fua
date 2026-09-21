@@ -1,0 +1,1 @@
+FEDORA-2026-ba6dbf405c security Critical                     libheif-1.23.4-6.fc44.x86_64 2026-09-20 01:18:07
