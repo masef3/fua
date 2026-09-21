@@ -1,2 +1,0 @@
-FEDORA-2026-93da8dcc2c security Low                  python3-rpds-py-0.29.0-4.fc44.x86_64 2026-07-06 14:53:30
-FEDORA-2026-a5b86bbf99 security Low                         freetype-2.14.3-1.fc44.x86_64 2026-04-25 01:21:36
