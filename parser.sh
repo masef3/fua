@@ -13,20 +13,15 @@ parse() {
         local color
         case "$severity" in
             "Critical")
-                color="$PURPLE"
-                ;;
+                color="$PURPLE" ;;
             "Important")
-                color="$RED"
-                ;;
+                color="$RED" ;;
             "Moderate")
-                color="$ORANGE"
-                ;;
+                color="$ORANGE" ;;
             "Low")
-                color="$YELLOW"
-                ;;
+                color="$YELLOW" ;;
             *)
-                color="$NC"
-                ;;
+                color="$NC" ;;
         esac
         echo "${color}${severity} ${package}${NC}"
     done
