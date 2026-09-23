@@ -1,14 +1,13 @@
 #!/usr/bin/bash
 
-DIR1=""$HOME"/fua/fua/.dnfout/critical.txt" 
-DIR2=""$HOME"/fua/fua/.dnfout/important.txt" 
-DIR3=""$HOME"/fua/fua/.dnfout/moderate.txt" 
-DIR4=""$HOME"/fua/fua/.dnfout/low.txt" 
-DIR5=""$HOME"/fua/fua/.dnfout/none.txt"
+DIR1="$PWD/.dnfout/critical.txt" 
+DIR2="$PWD/.dnfout/important.txt" 
+DIR3="$PWD/.dnfout/moderate.txt" 
+DIR4="$PWD/.dnfout/low.txt" 
+DIR5="$PWD/.dnfout/none.txt"
 
 RED=$'\033[0;31m'
-PURPLE=$'\033[0;35m'
-ORANGE=$'\033[0;33m'
+ORANGE=$'\033[0;35m'
 YELLOW=$'\033[1;33m'
 NC=$'\033[0m'
 
@@ -17,11 +16,11 @@ parse() {
         local color
         case "$severity" in
             "Critical")
-                color="$PURPLE" ;;
-            "Important")
                 color="$RED" ;;
-            "Moderate")
+            "Important")
                 color="$ORANGE" ;;
+            "Moderate")
+                color="$YELLOW" ;;
             "Low")
                 color="$YELLOW" ;;
             *)
