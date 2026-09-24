@@ -20,9 +20,9 @@ get_help() {
     echo "Syntax:   ./snapshot [Options]"
     echo
     echo "Options:"
-    echo "c         create snapshot"
-    echo "d         delete snapshot"
-    echo "h         help"
+    echo "-c         create snapshot"
+    echo "-d         delete snapshot"
+    echo "-h         help"
 }
 
 
