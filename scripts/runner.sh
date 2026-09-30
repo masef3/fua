@@ -31,7 +31,7 @@ get_none() {
 runner() {
 	local out="$PWD/../.dnfout"
 	if [[ ! -d "$out" ]]; then
-		mkdir -p "/$out"
+		mkdir -p "$out"
 	fi
 	
 	get_moderate > "$out/moderate.txt"
@@ -41,4 +41,3 @@ runner() {
 	get_none > "$out/none.txt"
 }
 
-runner
