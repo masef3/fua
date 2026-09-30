@@ -2,9 +2,15 @@
 
 
 confirm() {
-    echo "Updating packages..."
+    local pckgs="$PWD/../packages_to_update.txt"
+    if [ -s "$PWD/../packages_to_update.txt" ]; then
 
-    sudo dnf update
+        local pkgs_update
+        pkgs_update=$(paste -sd" " "$pckgs")
+        sudo dnf update -y --installroot=/.snapshots/sandbox $pkgs_update
+    else
+        echo "No packages to update or file is not available" >&2
+        return 1
+    fi
 }
 
-confirm
