@@ -25,36 +25,46 @@ get_help() {
     echo "-h         help"
 }
 
+run_snap() {
+    arg="$1"
+    if [[ "$arg" == "create" ]]; then
+        create_snapshot
+    elif [[ "$arg" == "delete" ]]; then
+        delete_snapshot
+    fi
+}
 
-while getopts ":cdh" option; do 
-    case $option in
-        c) # create
-            if create_snapshot; then
+if [[ "${BASH_SOURCE[0]}" == "${0}" ]]; then
+    while getopts ":cdh" option; do 
+        case $option in
+            c) # create
+                if create_snapshot; then
+                    exit 0
+                else
+                    echo "Something went wrong while creating snapshot"
+                fi
+                ;;
+
+            d) # delete
+                if delete_snapshot; then 
+                    exit 0
+                else exit 1
+                fi
+                ;;
+            h) # help
+                get_help
                 exit 0
-            else
-                echo "Something went wrong while creating snapshot"
-            fi
-            ;;
-
-        d) # delete
-            if delete_snapshot; then 
+                ;;
+            ?) # invalid option
+                echo "Invalid option"
+                get_help
                 exit 0
-            else exit 1
-            fi
-            ;;
-        h) # help
-            get_help
-            exit 0
-            ;;
-        ?) # invalid option
-            echo "Invalid option"
-            get_help
-            exit 0
-            ;;
-    esac      
-done
+                ;;
+        esac      
+    done
 
-echo "Invalid option"
-get_help
-exit 0
+    echo "Invalid option"
+    get_help
+    exit 0
+fi
 
