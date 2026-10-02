@@ -3,27 +3,27 @@
 
 get_moderate() {
 
-	(dnf updateinfo list --security | sed -n '/Moderate/p')
+	(sudo dnf updateinfo list | sed -n '/Moderate/p')
 }
 
 
 get_critical() {
-	(dnf updateinfo list --security | sed -n '/Critical/p')
+	(sudo dnf updateinfo list | sed -n '/Critical/p')
 }
 
 
 get_important() {
-	(dnf updateinfo list --security | sed -n '/Important/p')
+	(sudo dnf updateinfo list | sed -n '/Important/p')
 }
 
 
 get_low() {
-	(dnf updateinfo list --security | sed -n '/Low/p')
+	(sudo dnf updateinfo list | sed -n '/Low/p')
 }
 
 
 get_none() {
-	(dnf updateinfo list --security | sed -n '/None/p')
+	(sudo dnf updateinfo list | sed -n '/None/p')
 
 }
 
