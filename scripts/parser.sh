@@ -26,9 +26,8 @@ parse() {
             *)
                 color="$NC" ;;
         esac
-        echo "${color}${severity} ${package}${NC}" >/dev/null 2>&1
+        echo "${color}${severity} ${package}${NC}"
     done
 }
 
-parse
 
