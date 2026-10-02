@@ -75,36 +75,6 @@ Each line has the form `rule_id -> result`. Lines starting with `-` come from th
 
 This example means the rule passed before the update and fails after it. The update was **not** applied.
 
-## Project structure
-
-| File | Purpose |
-|---|---|
-| `main.sh` *(main script)* | Entry point, runs all steps in order and logs failures |
-| `runner.sh` | Fetches updates from `dnf updateinfo list` by severity |
-| `parser.sh` | Reads the severity files and prints `severity package` |
-| `gen.sh` | Writes the list of package names to update |
-| `check.sh` | Stops the run when Critical updates are present |
-| `prep_for_test.sh` | Creates the report directory |
-| `snapshot.sh` | Creates and deletes the btrfs snapshot (can also be run alone: `-c`, `-d`, `-h`) |
-| `run_nspawn.sh` | Starts the container and runs the scan inside it |
-| `test.sh` | Dependency check and the OpenSCAP runs (executed inside the container) |
-| `confirm.sh` | Updates the sandbox (`confirm`) and the real system (`confirm_local`) |
-| `diff_prep.sh` | Extracts and diffs rule results from the two XML reports |
-| `check_diff.sh` | Decides pass or fail based on the diff and writes `log.txt` |
-
-## Troubleshooting
-
-Start with the last entry in `~/.fua-reports/internal_log.txt`. Its heading tells you which step failed.
-
-| Entry | Likely cause |
-|---|---|
-| `Checking program dependencies` | `oscap` or `scap-security-guide` is missing |
-| `Check for critical packages` | Critical updates are pending; use `-c` if you accept them |
-| `Creating Snapshot` | Root is not btrfs, or `/.snapshots/sandbox` already exists from a crashed run |
-| `Spawning container and running first/second test` | The container could not start or `oscap` produced no report |
-| `Updating packages` | A package in the list is not available for the sandbox (`No match for argument`) |
-| `Checking for differences` | Not a crash: some rule changed its result, see `log.txt` |
-
 If a run crashed and left a snapshot behind:
 
 ```bash
