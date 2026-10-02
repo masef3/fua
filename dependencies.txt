@@ -1,0 +1,7 @@
+xmlstartlet
+openSCAP
+scap-security-guide
+dnf
+btrfs-progs
+systemd-container
+cronie-anacron
