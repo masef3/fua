@@ -3,6 +3,8 @@
 
 create_snapshot() {
     sudo mkdir -p /.snapshots && sudo btrfs subvolume snapshot / /.snapshots/sandbox
+    sudo mkdir -p /.snapshots/sandbox/reports
+    sudo touch /.snapshots/sandbox/test.sh
 }
 
 delete_snapshot() {
