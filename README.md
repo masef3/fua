@@ -43,7 +43,7 @@ Clone the repository and make the main script executable:
 git clone https://github.com/masef3/fua.git
 cd fua
 ./install_cron # If you want to run it as cronjob (anacrontab)
-./run_wrapper [Options] # see -h
+./run_wrapper # [Options] see -h
 ```
 
 | Option | Meaning |
